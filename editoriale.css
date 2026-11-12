@@ -115,6 +115,13 @@ h1, h2, h3 {
   box-shadow: none;
 }
 .story-index { color: var(--accent-2); }
+.story-card-illustrated {
+  grid-template-columns: minmax(140px, 200px) minmax(0, 1fr);
+  align-items: center;
+}
+.story-cover { margin: 0; min-width: 0; }
+.story-cover img { width: 100%; height: auto; }
+.story-cover figcaption { margin-top: .75rem; color: var(--muted); font-size: .8rem; line-height: 1.5; }
 .critical-quote { background: var(--surface); }
 .media-grid img { background: transparent; }
 .excerpt-text { color: var(--text); }
@@ -125,6 +132,8 @@ h1, h2, h3 {
   .nav-links { border-radius: 4px; }
 }
 @media (max-width: 780px) {
+  .story-card-illustrated { grid-template-columns: minmax(0, 1fr); }
+  .story-cover { width: min(100%, 220px); }
   .page-hero { padding: 3rem 0; }
   .page-hero h1, .profile-hero h1, .work-hero h1, .story-feature-copy h1 {
     font-size: 2.5rem;
