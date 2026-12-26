@@ -1,0 +1,45 @@
+/* Testate delle pagine interne, su quattro fasce illustrate */
+.panorama {
+  height:clamp(112px, 13vw, 218px);
+  background: url("assets/panorami.webp") right var(--vista) / auto 400% no-repeat;
+  mask-image:linear-gradient(transparent, black 10%, black 85%, transparent);
+  mix-blend-mode:multiply;
+  pointer-events:none;
+}
+.fortezza { --vista:0% }
+.treno { --vista:33.33333% }
+.torino { --vista:66.66667% }
+.aquila { --vista:100% }
+.nav-links a[aria-current] { color:var(--accent); text-decoration:underline; text-underline-offset:.4em }
+.site-header .brand {min-width:44px}
+main > :first-child { padding-top:clamp(22px,3vw,54px); border-top:none; min-height:auto }
+main h1, main h2, main h3 { font-family:Georgia,'Times New Roman',serif; font-weight:400; text-wrap:balance }
+main h1 { font-size:clamp(2.5rem,5.3vw,5.5rem); letter-spacing:-.043em; line-height:1.04 }
+main .eyebrow,main .section-kicker { letter-spacing:.14em; color:var(--accent) }
+main .author-statement,main .featured-deck,blockquote {font-style:italic}
+main .work-cover img,main .profile-photo img {box-shadow:0 12px 28px #3419041f}
+main .profile-photo img {mix-blend-mode:multiply}
+main .excerpt-section p, main .legal-page p {line-height:1.78}
+main, main p, .site-footer {overflow-wrap:anywhere}
+main > * > * {min-width:0}
+a:focus-visible,button:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+@media(min-width:851px) {
+  .site-header {height:72px}
+  .panorama {background-size:100% 400%;height:16.66667vw;margin-top:-3vw;mask-image:linear-gradient(transparent,black 21%,black 84%,transparent)}
+}
+@media(max-width:850px) {
+  .site-header .nav-toggle {min-height:44px;min-width:44px}
+  .nav-links.is-open {box-shadow:0 12px 18px #24130415;gap:0}
+  .nav-links a {padding:10px 0}
+  main h1 {font-size:clamp(2.2rem,8vw,3.8rem)}
+  main .work-hero,main .profile-hero {gap:24px}
+  main .work-hero img,main .profile-hero img {max-height:32vh;object-fit:contain}
+}
+main > article:first-child {padding-top:0}
+main .work-hero,main .story-feature-hero {min-height:0;padding-top:clamp(24px,3vw,54px)}
+@media(max-width:850px) {
+  main .work-cover img,main .story-feature-art img,main .profile-photo img {
+    width:auto;max-width:100%;height:auto;max-height:32vh;margin:auto;
+  }
+  main .profile-photo {width:fit-content;margin:auto}
+}
